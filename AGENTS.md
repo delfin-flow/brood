@@ -47,11 +47,14 @@ is `fixtures/` (five dirty scenarios).
 (`image/`), the tool (`suite/`), the evidence scenarios (`fixtures/`) and the tests. A deployed Brood
 accumulates per-machine state that never belongs here.
 
-**`store/` is the private record** — the operator's own git repository (git-ignored here), one
-directory per machine. It is the durable, versioned counterpart of the disposable runtime state in
-`BROOD_STATE_DIR` (proposal/receipt bytes, reproducible by re-observation): the store holds what was
-found, what changed, what was approved and reverted; the state dir is scratch. The layout and the
-rules are in `docs/store.md`.
+**`store/` is the private record** — a separate git repository at the root of the operator's clone,
+git-ignored by this repo, one directory per machine under `machines/`. It is the durable, versioned
+record of what a machine is, what was found, what was decided and what was changed; `BROOD_STATE_DIR`
+is the mechanism's working memory (proposals, approval tokens, receipts). They never overlap. The
+contract, the four files, the identifier rule and the lifecycle are specified in `docs/store.md`.
+
+**One store per owner; one directory per machine; real machines only.** The fixtures are public
+evidence scenarios and are never recorded in a store.
 
 The same split the wider methodology names — one private moat, one public template, one instance per
 client or machine — holds here: the KB is the moat, this repo is the public template, and a deployed
