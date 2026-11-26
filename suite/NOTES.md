@@ -78,6 +78,11 @@ BROOD_PROVIDER_API_KEY='...' BROOD_PROVIDER_URL='https://provider.example/contra
 
 ## Unmet
 
+> **Superseded.** These caveats describe the earlier build session (Node 22, no Docker). The
+> 2026-11-14 clean-room run (`docs/verification-2026-11-14.md`, Node 24.19.0, Docker 29.9.3) verified
+> L0/L1 pass (39 tests offline) and the integration layers on all five scenarios. Read that record
+> before treating anything below as current.
+
 - **L0 and L1 runtime pass status: not verified in this build environment.** The available runtime is Node 22.16.0, not the required Node 24, and the local npm dependency installation did not complete. TypeScript source was structurally type-checked with the available TypeScript 5.8.3 compiler and local declaration shims, but this is not a substitute for executing Vitest. Once the pinned packages are installed, `npm test` is expected to run without Docker or network; that claim remains unverified here.
 - **L2, L3, L4 and blast-radius pass status: not verified.** Docker is not installed in the build environment. The part-1 image, its SSH-authorised key, and the part-2 fixture tree were assumed by the brief but were not supplied to this build session. The harness is implemented, but no claim is made that it passes against those external artifacts.
 - **Fixture-schema compatibility: not verified.** The uploaded brief did not include the part-2 `scenario.yaml` examples. The supported forms are documented above. If the actual fixtures use another schema, L3 will fail loudly rather than silently treating the fault list as empty; update the parser to the actual declared schema before treating acceptance as proven.

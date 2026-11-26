@@ -21,6 +21,7 @@ is `fixtures/` (five dirty scenarios).
 | What verification actually found | `FINDINGS.md` — the defects and the honest limits |
 | What is done / next | `roadmap/ROADMAP.md` — single source of truth for status |
 | The docs index (packet schema, acceptance gates, verification record) | `docs/index.md` |
+| The private per-machine record | `store/` — its own git repository, never part of this one; see `docs/store.md` |
 | Why a delivered story was built the way it was | `roadmap/handoffs/` — one log per story, indexed by the roadmap |
 | The design contract | the ICM/MWP methodology (referenced by name; private, not vendored) |
 | Why the offer exists | the published "business operations workspace" offer |
@@ -39,6 +40,22 @@ is `fixtures/` (five dirty scenarios).
 - **The KB is the moat; this repo is public.** Nothing private may land here. Reference the methodology
   by name, never by path or content. If a change here teaches the KB something, it goes up to
   the methodology as seed enrichment — not copied in.
+
+## Template and store
+
+**This repo is the template, not the record.** It produces a Brood *instance*: the machine
+(`image/`), the tool (`suite/`), the evidence scenarios (`fixtures/`) and the tests. A deployed Brood
+accumulates per-machine state that never belongs here.
+
+**`store/` is the private record** — the operator's own git repository (git-ignored here), one
+directory per machine. It is the durable, versioned counterpart of the disposable runtime state in
+`BROOD_STATE_DIR` (proposal/receipt bytes, reproducible by re-observation): the store holds what was
+found, what changed, what was approved and reverted; the state dir is scratch. The layout and the
+rules are in `docs/store.md`.
+
+The same split the wider methodology names — one private moat, one public template, one instance per
+client or machine — holds here: the KB is the moat, this repo is the public template, and a deployed
+machine's `store/` is its instance.
 
 ## Rules
 
@@ -63,5 +80,6 @@ cd suite && npm run typecheck                  # tsc --noEmit
 # integration layers need the derived test image — see README.md
 ```
 
-Do not commit `suite/node_modules/`, `suite/cli/dist/`, or throwaway keys (`testkey.pub`,
-`sshd_config.test`).
+Do not commit `suite/node_modules/`, `suite/cli/dist/`, the throwaway key (`testkey.pub`), or the
+private `store/`. `suite/sshd_config.test` **is** committed by design — it is the derived test image's
+own self-contained config, not a throwaway (see `README.md`).

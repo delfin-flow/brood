@@ -5,3 +5,5 @@ suite/cli/dist/
 image/.runtime/
 # derived test image input (a throwaway key; never delivered)
 suite/testkey.pub
+# the operator's private record — its own git repository, never part of this one (docs/store.md)
+/store/
