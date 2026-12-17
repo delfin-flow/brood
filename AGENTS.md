@@ -22,7 +22,7 @@ is `fixtures/` (five dirty scenarios).
 | What is done / next | `roadmap/ROADMAP.md` — single source of truth for status |
 | The docs index (packet schema, acceptance gates, verification record) | `docs/index.md` |
 | The private per-machine record | `store/` — its own git repository, never part of this one; see `docs/store.md` |
-| Why a delivered story was built the way it was | `roadmap/handoffs/` — one log per story, indexed by the roadmap |
+| Why a delivered story was built the way it was | `roadmap/followups/` — one log per story, indexed by the roadmap |
 | The design contract | the ICM/MWP methodology (referenced by name; private, not vendored) |
 | Why the offer exists | the published "business operations workspace" offer |
 

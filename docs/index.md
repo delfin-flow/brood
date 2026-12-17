@@ -8,6 +8,6 @@
 | The private per-machine record — its own git repository, never part of this one | [`store.md`](store.md) |
 
 The project's story-level continuity record is not here: it lives in
-[`roadmap/handoffs/`](../roadmap/handoffs/), indexed by [`roadmap/ROADMAP.md`](../roadmap/ROADMAP.md).
+[`roadmap/followups/`](../roadmap/followups/), indexed by [`roadmap/ROADMAP.md`](../roadmap/ROADMAP.md).
 The CLI and suite notes are in [`suite/NOTES.md`](../suite/NOTES.md); the machine's own notes are in
 [`image/NOTES.md`](../image/NOTES.md).

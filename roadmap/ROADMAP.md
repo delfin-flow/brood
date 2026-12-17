@@ -111,9 +111,9 @@ serves: the "business operations workspace" offer (agentic operations).
   referenced by contract rather than reimplemented.
 - **Simulation only** until A1–A10 pass. Brood does not touch a real machine before that.
 
-## Hand-offs
+## Follow-ups
 
-Model handoff notes (the private queue) and project handovers (`roadmap/handoffs/`) are **referenced,
+Model handoff notes (the private queue) and project handovers (`roadmap/followups/`) are **referenced,
 not copied**. A story's hand-off names the stem; the body lives in the queue.
 
 | Story | Note stem | Status |
@@ -127,7 +127,7 @@ acceptance is met and verified, and each stays 🔄 until the owner confirms it.
 (`docs/verification-2026-11-14.md`) re-verified all of them from a fresh clone; the owner's review
 checklist is in that note's Result.
 
-**The project's own handover logs live in [`roadmap/handoffs/`](handoffs/)** — one `NN-slug.md` per
+**The project's own handover logs live in [`roadmap/followups/`](handoffs/)** — one `NN-slug.md` per
 delivered story (Delivered, Decisions & deviations, Known issues, Hand-off to next story), each opened
 with a provenance line because they were reconstructed from the commits rather than written at delivery
 time. They are the project's continuity record; the model handoff notes above are the queue that
